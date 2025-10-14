@@ -3,6 +3,7 @@
 ## Lecture 057: Let's Build a Steps Component
 
 ### 1. create React project:
+
 ```bash
 npm create vite@latest 04-steps
 react
@@ -11,11 +12,13 @@ npm
 ```
 
 ### 2. Load this React project:
+
 ```bash
 npm run dev
 ```
 
 ### 3. Clean/delete unnecessary files:
+
 ```
 04-steps/
 ├── node_modules/
@@ -139,6 +142,7 @@ h3 {
 ```
 
 ### 5. Update **`App.jsx`** component adding some styles:
+
 ```jsx
 function App() {
   const step = 1;
@@ -151,16 +155,21 @@ function App() {
       </div>
       <p className="message">Step: {step}}</p>
       <div className="buttons">
-        <button style={{ backgroundColor: '#7950f2', color: '#fff' }}>Previous</button>
-        <button style={{ backgroundColor: '#7950f2', color: '#fff' }}>Next</button>
+        <button style={{ backgroundColor: "#7950f2", color: "#fff" }}>
+          Previous
+        </button>
+        <button style={{ backgroundColor: "#7950f2", color: "#fff" }}>
+          Next
+        </button>
       </div>
     </div>
-  )
+  );
 }
-export default App
+export default App;
 ```
 
 ### 6. Copy & paste **`message`** array from **`index.css`** file then complete **`App.jsx`** component:
+
 ```jsx
 const messages = [
   "Learn React ⚛️",
@@ -176,30 +185,152 @@ function App() {
     <div className="steps">
       <div className="numbers">
         {/*<div className="active">1</div>*/}
-        <div className={`${step>=1 ? 'active' : ''}`}>1</div>
-        <div className={`${step>=2 ? 'active' : ''}`}>2</div>
-        <div className={`${step>=3 ? 'active' : ''}`}>3</div>
+        <div className={`${step >= 1 ? "active" : ""}`}>1</div>
+        <div className={`${step >= 2 ? "active" : ""}`}>2</div>
+        <div className={`${step >= 3 ? "active" : ""}`}>3</div>
       </div>
 
-      <p className="message">Step: {step}: {messages[step - 1]}</p>
+      <p className="message">
+        Step: {step}: {messages[step - 1]}
+      </p>
 
       <div className="buttons">
-        <button style={{ backgroundColor: '#7950f2', color: '#fff' }}>Previous</button>
-        <button style={{ backgroundColor: '#7950f2', color: '#fff' }}>Next</button>
+        <button style={{ backgroundColor: "#7950f2", color: "#fff" }}>
+          Previous
+        </button>
+        <button style={{ backgroundColor: "#7950f2", color: "#fff" }}>
+          Next
+        </button>
       </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
 ```
+
 <img src="./img/section06-lecture057-001.png">
 
 ## Lecture 058: Handling Events the React Way
 
+### 1. Adding **`onClick()`** function:
 
+```jsx
+const messages = [
+  "Learn React ⚛️",
+  "Apply for jobs 💼",
+  "Invest your new income 🤑",
+];
+function App() {
+  console.log(messages);
+  const step = 1;
+  return (
+    <div className="steps">
+      <div className="numbers">
+        {/*<div className="active">1</div>*/}
+        <div className={`${step >= 1 ? "active" : ""}`}>1</div>
+        <div className={`${step >= 2 ? "active" : ""}`}>2</div>
+        <div className={`${step >= 3 ? "active" : ""}`}>3</div>
+      </div>
+      <p className="message">
+        Step: {step}: {messages[step - 1]}
+      </p>
+      <div className="buttons">
+        <button
+          style={{ backgroundColor: "#7950f2", color: "#fff" }}
+          onClick={() => alert("Previous")}
+        >
+          Previous
+        </button>
+        <button
+          style={{ backgroundColor: "#7950f2", color: "#fff" }}
+          onClick={() => alert("Next")}
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  );
+}
+export default App;
+```
 
+### 2. Right after clicking on `Previous` button:
 
+<img src="./img/section06-lecture058-001.png">
+
+### 3. Right after clicking on `Next` button:
+
+<img src="./img/section06-lecture058-002.png">
+
+### 4. Clarify those situations:
+
+```jsx
+<button
+    style={{ backgroundColor: '#7950f2', color: '#fff' }}
+    onClick={() => alert("Previous")}
+    onClick={onMouseEnter={alert("Testing")}}  {/* 👈🏽 */}
+>
+    Previous
+</button>
+
+<button
+    style={{ backgroundColor: '#7950f2', color: '#fff' }}
+    onClick={() => alert("Next")}
+    onClick={() => onMouseEnter={alert("Testing")}}  {/* 👈🏽 */}
+>
+    Next
+</button>
+```
+
+### 5. Create handling functions:
+
+```jsx
+const messages = [
+  "Learn React ⚛️",
+  "Apply for jobs 💼",
+  "Invest your new income 🤑",
+];
+
+function App() {
+  console.log(messages);
+  const step = 1;
+  const handlePrevious = () => {// 👈🏽 ✅
+    alert("Previous");
+  };
+  const handleNext = () => {// 👈🏽 ✅
+    alert("Next");
+  };
+  return (
+    <div className="steps">
+      <div className="numbers">
+        <div className={`${step >= 1 ? "active" : ""}`}>1</div>
+        <div className={`${step >= 2 ? "active" : ""}`}>2</div>
+        <div className={`${step >= 3 ? "active" : ""}`}>3</div>
+      </div>
+      <p className="message">
+        Step: {step}: {messages[step - 1]}
+      </p>
+      <div className="buttons">
+        <button
+          style={{ backgroundColor: "#7950f2", color: "#fff" }}
+          onClick={handlePrevious} {/* 👈🏽 ✅ */}
+        >
+          Previous
+        </button>
+        <button
+          style={{ backgroundColor: "#7950f2", color: "#fff" }}
+          onClick={handleNext} {/* 👈🏽 ✅ */}
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  );
+}
+```
+
+## Lecture 059: What is State in React?
 
 
 
