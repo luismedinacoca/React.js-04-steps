@@ -193,8 +193,19 @@ function App() {
 
 export default App
 ```
+<img src="./img/section06-lecture057-001.png">
 
 ## Lecture 058: Handling Events the React Way
+
+
+
+
+
+
+
+
+
+
 
 
 
