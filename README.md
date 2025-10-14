@@ -332,7 +332,10 @@ function App() {
 
 ## Lecture 059: What is State in React?
 
-
+<img src="./img/section06-lecture059-001.png">
+<img src="./img/section06-lecture059-002.png">
+<img src="./img/section06-lecture059-003.png">
+<img src="./img/section06-lecture059-004.png">
 
 
 
