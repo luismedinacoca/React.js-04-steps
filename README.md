@@ -338,10 +338,143 @@ function App() {
 <img src="./img/section06-lecture059-004.png">
 
 
+## Lecture 060: Creating a State Variable With useState
 
+### 1. Applying **`useState`** hook:
+```jsx
+// ./src/App.jsx
+import { useState } from "react";  // 👈🏽
+const messages = [
+  "Learn React ⚛️",
+  "Apply for jobs 💼",
+  "Invest your new income 🤑",
+];
+function App() {
+  const step = 1;
+  
+  const arr = useState(1);    // 👈🏽
+  console.log("🗣️ arr", arr);  // 👈🏽
 
+  const [step, setStep] = useState(1);
+  const handlePrevious = () => {
+    alert("Previous");
+  }
+  const handleNext = () => {
+    alert("Next");
+  }
+  return (
+    <div className="steps">
+      <div className="numbers">
+        {/*<div className="active">1</div>*/}
+        <div className={`${step>=1 ? 'active' : ''}`}>1</div>
+        <div className={`${step>=2 ? 'active' : ''}`}>2</div>
+        <div className={`${step>=3 ? 'active' : ''}`}>3</div>
+      </div>
+      <p className="message">Step: {step}: {messages[step - 1]}</p>
+      <div className="buttons">
+        <button style={{ backgroundColor: '#7950f2', color: '#fff' }} onClick={handlePrevious}>Previous</button>
+        <button style={{ backgroundColor: '#7950f2', color: '#fff' }} onClick={handleNext}>Next</button>
+      </div>
+    </div>
+  )
+}
+export default App
+```
+<img src="./img/section06-lecture060-001.png">
 
+> As you can see, first array value is 1 however the second array value is a `function`*.
 
+### 2. creating **`step`** variable in **`useState`** hook:
+```jsx
+// ./src/App.jsx
+import { useState } from "react";
+const messages = [
+  "Learn React ⚛️",
+  "Apply for jobs 💼",
+  "Invest your new income 🤑",
+];
+function App() {
+  const [step, setStep] = useState(1);
+  const handlePrevious = () => {
+    //alert("Previous");
+    setStep(step - 1);  //👈🏽 ✅
+  }
+  const handleNext = () => {
+    //alert("Next");
+    setStep(step + 1);  //👈🏽 ✅
+  }
+  return (
+    <div className="steps">
+      <div className="numbers">
+        {/*<div className="active">1</div>*/}
+        <div className={`${step>=1 ? 'active' : ''}`}>1</div>
+        <div className={`${step>=2 ? 'active' : ''}`}>2</div>
+        <div className={`${step>=3 ? 'active' : ''}`}>3</div>
+      </div>
+      <p className="message">Step: {step}: {messages[step - 1]}</p>
+      <div className="buttons">
+        <button style={{ backgroundColor: '#7950f2', color: '#fff' }} onClick={handlePrevious}>Previous</button>
+        <button style={{ backgroundColor: '#7950f2', color: '#fff' }} onClick={handleNext}>Next</button>
+      </div>
+    </div>
+  )
+}
+export default App
+```
+This simple added code enable to click on **`Next`** button:
+<img src="./img/section06-lecture060-002.png">
+<img src="./img/section06-lecture060-003.png">
+<img src="./img/section06-lecture060-004.png">
 
+1. See how background circle numbers changed
+2. Message changes
 
+### 3. There are some bugs:
 
+<img src="./img/section06-lecture060-005-bug001.png">
+<img src="./img/section06-lecture060-005-bug002.png">
+
+### 4. fixing:
+```jsx
+import { useState } from "react";
+
+const messages = [
+  "Learn React ⚛️",
+  "Apply for jobs 💼",
+  "Invest your new income 🤑",
+];
+
+function App() {
+  const [step, setStep] = useState(1);
+  const handlePrevious = () => {
+    //alert("Previous");
+    if(step > 1) setStep(step - 1);  //👈🏽 ✅ 
+  }
+  const handleNext = () => {
+    //alert("Next");
+    if(step < 3) setStep(step + 1);  //👈🏽 ✅ 
+  }
+  return (
+    <div className="steps">
+      <div className="numbers">
+        {/*<div className="active">1</div>*/}
+        <div className={`${step>=1 ? 'active' : ''}`}>1</div>
+        <div className={`${step>=2 ? 'active' : ''}`}>2</div>
+        <div className={`${step>=3 ? 'active' : ''}`}>3</div>
+      </div>
+      <p className="message">Step: {step}: {messages[step - 1]}</p>
+      <div className="buttons">
+        <button style={{ backgroundColor: '#7950f2', color: '#fff' }} onClick={handlePrevious}>Previous</button>
+        <button style={{ backgroundColor: '#7950f2', color: '#fff' }} onClick={handleNext}>Next</button>
+      </div>
+    </div>
+  )
+}
+export default App
+```
+
+### useState hook restriction:
+1. Must not be inside any other function but componenent function:
+<img src="./img/section06-lecture060-006-restriction-function-001.png">
+2. Must not be inside any conditional statement:
+<img src="./img/section06-lecture060-006-restriction-conditional-001.png">
