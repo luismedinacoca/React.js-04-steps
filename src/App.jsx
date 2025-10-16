@@ -8,11 +8,15 @@ const messages = [
 
 function App() {
   const [step, setStep] = useState(1);
+  const [test] = useState({name: "Luiggie"});
   const handlePrevious = () => {
     if(step > 1) setStep(step - 1);
   }
   const handleNext = () => {
     if(step < 3) setStep(step + 1);
+
+    // BAD PRACTICE:
+    test.name = "Bruno";
   }
 
   return (
@@ -24,7 +28,10 @@ function App() {
         <div className={`${step>=3 ? 'active' : ''}`}>3</div>
       </div>
 
-      <p className="message">Step: {step}: {messages[step - 1]}</p>
+      <p className="message">
+        Step: {step}: {messages[step - 1]} <br />
+        💥 {test.name}
+      </p>
 
       <div className="buttons">
         <button style={{ backgroundColor: '#7950f2', color: '#fff' }} onClick={handlePrevious}>Previous</button>
