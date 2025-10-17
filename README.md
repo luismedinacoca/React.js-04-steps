@@ -566,3 +566,18 @@ export default App
 > Each changing from a useState variable must be done using setFunction():
 1. changing `step` value using `setStep(step + 1)`
 2. changing `test.name` value using `setTest({ name:"Bruno" })`
+
+## Lecture 062: The Mechanics of State
+
+<img src="./img/section06-lecture062-001.png">
+<img src="./img/section06-lecture062-002.png">
+<img src="./img/section06-lecture062-003.png">
+<img src="./img/section06-lecture062-004.png">
+
+
+
+
+
+
+
+
