@@ -727,3 +727,9 @@ function App() {
 }
 export default App;
 ```
+
+## 📚 Lecture 066: More Thoughts About State + State Guidelines
+
+<img src="./img/section06-lecture066-001.png">
+<img src="./img/section06-lecture066-002.png">
+<img src="./img/section06-lecture066-003.png">
