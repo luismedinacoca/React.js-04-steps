@@ -628,7 +628,102 @@ export default App;
 > Card component State stays independently the X state.
 
 
+## 📚 Lecture 064: React Developer Tools
+
+<img src="./img/section06-lecture064-001.png">
+<img src="./img/section06-lecture064-002..png">
 
 
+## 📚 Lecture 065: Updating State Based on Current State
 
 
+### 1. Repeating the excution. code:
+```jsx
+// ./src/App.js
+import { useState } from "react";
+const messages = ["Learn React ⚛️", "Apply for jobs 💼", "Invest your new income 🤑"];
+function App() {
+  const [step, setStep] = useState(1);
+  const [isOpen, setIsOpen] = useState(true);
+  const handlePrevious = () => {
+    if (step > 1) setStep(step - 1);
+  };
+  const handleNext = () => {
+    if (step < 3){
+       setStep(step + 1); {/* 👈🏽 ✅ */}
+       setStep(step + 1); {/* 👈🏽 ✅ */}
+    }
+  };
+  return (...);
+```
+Nothing changes
+
+### 2. Adding a callback function:
+```jsx
+// ./src/App.js
+import { useState } from "react";
+const messages = ["Learn React ⚛️", "Apply for jobs 💼", "Invest your new income 🤑"];
+function App() {
+  const [step, setStep] = useState(1);
+  const [isOpen, setIsOpen] = useState(true);
+  const handlePrevious = () => {
+    if (step > 1) setStep(step - 1);
+  };
+  const handleNext = () => {
+    if (step < 3){
+       setStep((s) => (s + 1)); {/* 👈🏽 ✅ */}
+       setStep((s) => (s + 1)); {/* 👈🏽 ✅ */}
+    }
+  };
+  return (...);
+```
+> It changes from step 1 to step 3.
+
+### Use callback function state in order to update state based on. the current value of that state.
+```jsx
+// ./src/App.js
+import { useState } from "react";
+import { useState } from "react";
+
+const messages = ["Learn React ⚛️", "Apply for jobs 💼", "Invest your new income 🤑"];
+
+function App() {
+  const [step, setStep] = useState(1);
+  const [isOpen, setIsOpen] = useState(true);
+
+  const handlePrevious = () => {
+    if (step > 1) setStep((s) => (s - 1)); {/* 👈🏽 ✅ */}
+  };
+  const handleNext = () => {
+    if (step < 3) setStep((s) => (s + 1)); {/* 👈🏽 ✅ */}
+  };
+  return (
+    <div>
+      <button className="close" onClick={() => setIsOpen(is => !is)}> {/* 👈🏽 ✅ */}
+        &times;
+      </button>
+      {isOpen && (
+        <div className="steps">
+          <div className="numbers">
+            <div className={`${step >= 1 ? "active" : ""}`}>1</div>
+            <div className={`${step >= 2 ? "active" : ""}`}>2</div>
+            <div className={`${step >= 3 ? "active" : ""}`}>3</div>
+          </div>
+          <p className="message">
+            Step: {step}: {messages[step - 1]}
+          </p>
+          <div className="buttons">
+            <button style={{ backgroundColor: "#7950f2", color: "#fff" }} onClick={handlePrevious}>
+              Previous
+            </button>
+            <button style={{ backgroundColor: "#7950f2", color: "#fff" }} onClick={handleNext}>
+              Next
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+export default App;
+```
