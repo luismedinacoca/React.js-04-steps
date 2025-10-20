@@ -1,6 +1,6 @@
 # 🚧 Steps project
 
-## Lecture 057: Let's Build a Steps Component
+## 📚 Lecture 057: Let's Build a Steps Component
 
 ### 1. create React project:
 
@@ -211,7 +211,7 @@ export default App;
 
 <img src="./img/section06-lecture057-001.png">
 
-## Lecture 058: Handling Events the React Way
+## 📚 Lecture 058: Handling Events the React Way
 
 ### 1. Adding **`onClick()`** function:
 
@@ -330,7 +330,7 @@ function App() {
 }
 ```
 
-## Lecture 059: What is State in React?
+## 📚 Lecture 059: What is State in React?
 
 <img src="./img/section06-lecture059-001.png">
 <img src="./img/section06-lecture059-002.png">
@@ -338,7 +338,7 @@ function App() {
 <img src="./img/section06-lecture059-004.png">
 
 
-## Lecture 060: Creating a State Variable With useState
+## 📚 Lecture 060: Creating a State Variable With useState
 
 ### 1. Applying **`useState`** hook:
 ```jsx
@@ -479,7 +479,7 @@ export default App
 2. Must not be inside any conditional statement:
 <img src="./img/section06-lecture060-006-restriction-conditional-001.png">
 
-## Lecture 061: Don't Set State Manually!
+## 📚 Lecture 061: Don't Set State Manually!
 ### 1. Change **`step`** variable value manually:
 ```jsx
 import { useState } from "react";
@@ -567,7 +567,7 @@ export default App
 1. changing `step` value using `setStep(step + 1)`
 2. changing `test.name` value using `setTest({ name:"Bruno" })`
 
-## Lecture 062: The Mechanics of State
+## 📚 Lecture 62: The Mechanics of State
 
 <img src="./img/section06-lecture062-001.png">
 <img src="./img/section06-lecture062-002.png">
@@ -575,6 +575,57 @@ export default App
 <img src="./img/section06-lecture062-004.png">
 
 
+## 📚 Lecture 063: Adding Another Piece of State
+
+### 1. Adding a new state **`isOpen`** and the **fragments**: "<></>"
+```jsx
+// ./src/App.jsx
+import { useState } from "react";
+const messages = ["Learn React ⚛️", "Apply for jobs 💼", "Invest your new income 🤑"];
+function App() {
+  const [step, setStep] = useState(1);
+  const [isOpen, setIsOpen] = useState(true);  // 👈🏽 ✅
+  const handlePrevious = () => {
+    if (step > 1) setStep(step - 1);
+  };
+  const handleNext = () => {
+    if (step < 3) setStep(step + 1);
+  };
+  return (
+    <>
+      <button className="close" onClick={() => setIsOpen(!isOpen)}> {/* 👈🏽 ✅ */}
+        &times;
+      </button>
+      {isOpen && (  {/* 👈🏽 ✅ */}
+        <div className="steps">
+          <div className="numbers">
+            {/*<div className="active">1</div>*/}
+            <div className={`${step >= 1 ? "active" : ""}`}>1</div>
+            <div className={`${step >= 2 ? "active" : ""}`}>2</div>
+            <div className={`${step >= 3 ? "active" : ""}`}>3</div>
+          </div>
+          <p className="message">
+            Step: {step}: {messages[step - 1]}
+          </p>
+          <div className="buttons">
+            <button style={{ backgroundColor: "#7950f2", color: "#fff" }} onClick={handlePrevious}>
+              Previous
+            </button>
+            <button style={{ backgroundColor: "#7950f2", color: "#fff" }} onClick={handleNext}>
+              Next
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+export default App;
+```
+<img src="./img/section06-lecture063-001.png">
+<img src="./img/section06-lecture063-002.png">
+
+> Card component State stays independently the X state.
 
 
 
