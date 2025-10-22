@@ -733,3 +733,67 @@ export default App;
 <img src="./img/section06-lecture066-001.png">
 <img src="./img/section06-lecture066-002.png">
 <img src="./img/section06-lecture066-003.png">
+
+
+## 📚 Lecture 067: A vanilla Javascript Implementation
+
+### 1. Create **`Steps`** component:
+```jsx
+// ./src/components/Steps.jsx
+import { useState } from "react";
+const messages = ["Learn React ⚛️", "Apply for jobs 💼", "Invest your new income 🤑"];
+const Steps = () => {
+  const [step, setStep] = useState(1);
+  const [isOpen, setIsOpen] = useState(true);
+  const handlePrevious = () => {
+    if (step > 1) setStep(step - 1);
+  };
+  const handleNext = () => {
+    if (step < 3) setStep(step + 1);
+  };
+  return (
+    <>
+      <button className="close" onClick={() => setIsOpen(!isOpen)}>
+        &times;
+      </button>
+      {isOpen && (
+        <div className="steps">
+          <div className="numbers">
+            {/*<div className="active">1</div>*/}
+            <div className={`${step >= 1 ? "active" : ""}`}>1</div>
+            <div className={`${step >= 2 ? "active" : ""}`}>2</div>
+            <div className={`${step >= 3 ? "active" : ""}`}>3</div>
+          </div>
+          <p className="message">
+            Step: {step}: {messages[step - 1]}
+          </p>
+          <div className="buttons">
+            <button style={{ backgroundColor: "#7950f2", color: "#fff" }} onClick={handlePrevious}>
+              Previous
+            </button>
+            <button style={{ backgroundColor: "#7950f2", color: "#fff" }} onClick={handleNext}>
+              Next
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+export default Steps
+```
+
+### 2. Meanwhile **`App.jsx`** component:
+```jsx
+// ./src/App.jsx
+import Steps from "./components/Steps";
+function App() {
+  return (
+    <>
+      <Steps />
+      <Steps />
+    </>
+  )
+}
+export default App;
+```
