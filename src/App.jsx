@@ -3,9 +3,9 @@ function App() {
   return (
     <>
       <Steps />
-      <Steps />
+      {/* <Steps /> */}
     </>
-  )
+  );
 }
 
 export default App;
