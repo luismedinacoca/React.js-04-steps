@@ -1,4 +1,4 @@
-# 🚧 Steps project
+ # 👨🏾‍💻 Section 06: State, Event and Form: Interactive Componenets
 
 ## 📚 Lecture 057: Let's Build a Steps Component
 
@@ -799,9 +799,9 @@ export default App;
 ```
 
 ---
-# 👨🏾‍💻 Section 07
+# 👨🏾‍💻 Section 07: thinking in React: State Management
 
-## 📚 Lecture 090. The "children" Prop: Making a Reusable Button
+## 📚 Lecture 090: The "children" Prop: Making a Reusable Button
 
 ### 1. Create **`Button`** component:
 ```jsx
@@ -1009,3 +1009,192 @@ const Button = ({ textColor, bgColor, onClick, children }) => {
 
 export default Button;
 ```
+
+## 📚 Lecture 091: More Reusability With the "children" Prop
+
+### 1. Apply the "children" prop in **`Steps`** component in **`message`** class:
+```jsx
+/* src/components/Steps.jsx */
+import { useState } from "react";
+import Button from "./Button";
+const messages = ["Learn React ⚛️", "Apply for jobs 💼", "Invest your new income 🤑"];
+const Steps = () => {
+  const [step, setStep] = useState(1);
+  const [isOpen, setIsOpen] = useState(true);
+  const handlePrevious = () => {
+    if (step > 1) setStep(step - 1);
+  };
+  const handleNext = () => {
+    if (step < 3) setStep(step + 1);
+  };
+  return (
+    <>
+      <button className="close" onClick={() => setIsOpen(!isOpen)}>
+        &times;
+      </button>
+      {isOpen && (
+        <div className="steps">
+          <div className="numbers">
+            {/*<div className="active">1</div>*/}
+            <div className={`${step >= 1 ? "active" : ""}`}>1</div>
+            <div className={`${step >= 2 ? "active" : ""}`}>2</div>
+            <div className={`${step >= 3 ? "active" : ""}`}>3</div>
+          </div>
+          {/*<p className="message">
+            Step: {step}: {messages[step - 1]}
+          </p>*/}
+
+          <div className="buttons">
+            <Button bgColor="#7950f2" textColor="#fff" onClick={handlePrevious}>
+              {" "}
+              <span>👈</span> Previous
+            </Button>
+            <Button bgColor="#7950f2" textColor="#fff" onClick={handleNext}>
+              Next <span>👉</span>
+            </Button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+export default Steps;
+```
+
+### 2. Create **`StepMessage`** componenet:
+```jsx
+/* src/components/StepMessage.jsx */
+const StepMessage = ({ step, children }) => {
+  return (
+    <div className="message">
+      <h3>Step: {step}</h3>
+      {children}
+    </div>
+  );
+}
+export default StepMessage;
+```
+
+### 3. Import **`StepMessage`** into **`Steps`** component:
+```jsx
+/* src/components/Steps.jsx */
+import { useState } from "react";
+import Button from "./Button";
+import StepMessage from "./StepMessage";
+const messages = ["Learn React ⚛️", "Apply for jobs 💼", "Invest your new income 🤑"];
+const Steps = () => {
+  const [step, setStep] = useState(1);
+  const [isOpen, setIsOpen] = useState(true);
+  const handlePrevious = () => {
+    if (step > 1) setStep(step - 1);
+  };
+  const handleNext = () => {
+    if (step < 3) setStep(step + 1);
+  };
+  return (
+    <>
+      <button className="close" onClick={() => setIsOpen(!isOpen)}>
+        &times;
+      </button>
+      {isOpen && (
+        <div className="steps">
+          <div className="numbers">
+            {/*<div className="active">1</div>*/}
+            <div className={`${step >= 1 ? "active" : ""}`}>1</div>
+            <div className={`${step >= 2 ? "active" : ""}`}>2</div>
+            <div className={`${step >= 3 ? "active" : ""}`}>3</div>
+          </div>
+          {/*<p className="message">
+            Step: {step}: {messages[step - 1]}
+          </p>*/}
+          <StepMessage step={step}>{messages[step - 1]}</StepMessage>  // 👈🏽 ✅
+          <div className="buttons">
+            <Button bgColor="#7950f2" textColor="#fff" onClick={handlePrevious}>
+              {" "}
+              <span>👈</span> Previous
+            </Button>
+            <Button bgColor="#7950f2" textColor="#fff" onClick={handleNext}>
+              Next <span>👉</span>
+            </Button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+export default Steps;
+```
+
+### 4. Reuse this new component in different components
+```jsx
+/* src/components/Steps.jsx */
+import { useState } from "react";
+import Button from "./Button";
+import StepMessage from "./StepMessage";
+const messages = ["Learn React ⚛️", "Apply for jobs 💼", "Invest your new income 🤑"];
+const Steps = () => {
+  const [step, setStep] = useState(1);
+  const [isOpen, setIsOpen] = useState(true);
+  const handlePrevious = () => {
+    if (step > 1) setStep(step - 1);
+  };
+  const handleNext = () => {
+    if (step < 3) setStep(step + 1);
+  };
+  return (
+    <>
+      <button className="close" onClick={() => setIsOpen(!isOpen)}>
+        &times;
+      </button>
+      {isOpen && (
+        <div className="steps">
+          <div className="numbers">
+            <div className={`${step >= 1 ? "active" : ""}`}>1</div>
+            <div className={`${step >= 2 ? "active" : ""}`}>2</div>
+            <div className={`${step >= 3 ? "active" : ""}`}>3</div>
+          </div>
+          <StepMessage step={step}>
+            {messages[step - 1]}
+            <div className="buttons">
+              <Button bgColor="#e7e7e7" textColor="#333" onClick={() => alert(`Learn how to ${messages[step - 1]}`)}>
+                Learn How!
+              </Button>
+            </div>
+          </StepMessage>
+          <div className="buttons">
+            <Button bgColor="#7950f2" textColor="#fff" onClick={handlePrevious}>
+              {" "}
+              <span>👈</span> Previous
+            </Button>
+            <Button bgColor="#7950f2" textColor="#fff" onClick={handleNext}>
+              Next <span>👉</span>
+            </Button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+export default Steps;
+```
+
+```jsx
+/* src/App.jsx */
+import Steps from "./components/Steps";
+import StepMessage from "./components/StepMessage";
+function App() {
+  return (
+    <>
+      <Steps />
+      <StepMessage step={1}>
+        <p>Pass in Content 👍🏽</p>
+      </StepMessage>
+      <StepMessage step={2}>
+        <p>Read children prop 😎</p>
+      </StepMessage>
+    </>
+  );
+}
+export default App;
+```
+
